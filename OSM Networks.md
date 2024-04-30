@@ -4,7 +4,7 @@
 Osmosis is a command line java application for processing OSM data. Details can be found at
 https://wiki.openstreetmap.org/wiki/Osmosis
 
-Version 0.48.2 was used for this work, and is compatible with the java JDK 11.
+Version 0.49.2 was used for this work, and is compatible with  Java JDK 17.
 
 This wiki and scripts in this library show some examples on how to use Osmosis. This is a very powerful tool and the description and examples here only scratch the surface of what this tool can do. Please see their documentation for more details.
 
@@ -12,7 +12,7 @@ This wiki and scripts in this library show some examples on how to use Osmosis. 
 
 You can download all versions of osmosis on their GitHub page: https://github.com/openstreetmap/osmosis/releases
 
-Look for version 0.48.2 in the release page and download the zip file, `osmosis-0.48.2.zip`.
+Look for version 0.48.2 in the release page and download the zip file, `osmosis-0.49.2.zip`.
 
 Extract this file and copy to a location of your choice. If you prefer, you can remove the releast number from the folder name. 
 
@@ -32,7 +32,7 @@ There is an **Export** button on top-left of this website, which allows you to s
 
 For larger study areas it may be easiest to use one of the following sources to download a large study area, which can be trimmed as [described below](#trimming_osm_networks). Three sites are:
 1.[**Geofrabrik downoads:**](https://download.geofabrik.de/). This site is updated daily, but only large areas are available. For example in the Toronto area, the smallest available file is for the Province of Ontario.
-2. [**BBBike*](https://download.bbbike.org/osm/). Allows downloads of 200 areas (of which Toronto is one). The update frequency is unknown, but the latest date for each area is shown.
+2. [**BBBike**](https://download.bbbike.org/osm/). Allows downloads of 200 areas (of which Toronto is one). The update frequency is unknown, but the latest date for each area is shown.
 3. [**Interline:**](https://www.interline.io/osm/extracts/) Provides daily updated OpenStreetMap planet, and creates region-sized extracts. You will need to subscribe to *OSM Extracts** to get an API token, but this subscription is free.
 
 
@@ -59,7 +59,7 @@ This command does the following:
 3. The next commands inform network cleanup, such as clipping incomplete entries, ways and relations., and
 4. Write the clipped file in binary (.pbf) format to the specified file.
 
-S simple bounding box file, specifying only a single polygon, is structured as follows:
+A simple bounding box file, specifying only a single polygon, is structured as follows:
 ```
 polygon
 1
@@ -77,7 +77,48 @@ osmosis --rb [output file.pbf] --report-integrity file=[report file.txt]
 ### Cleaning uneeded OSM elements
 OpenStreetMap contains a lot of details that are not required for transportation analyses, such as buildings, political boundaries, and natural features. Removing these features can reduce the filesize of your network and make editing much easier.
 
-The ... file in this repository shows example scripts that we have used to clean up OpenStreetMap files ahead of analyses.
+The current code to filter the unneeded OSM elements is as follows. This may change over time.
+```
+REM First filter
+osmosis ^
+  --rb toronto_clipped.osm.pbf ^
+  --tf reject-ways addr:interpolation=* ^
+  --tf reject-ways aerialway=* ^
+  --tf reject-ways aeroway=* ^
+  --tf reject-ways barrier=* ^
+  --tf reject-ways boundary=* ^
+  --tf reject-ways building=* ^
+  --tf reject-ways canvec:UUID=* ^
+  --tf reject-ways craft=* ^
+  --tf reject-ways emergency=* ^
+  --tf reject-ways healthcare=* ^
+  --tf reject-ways historic=* ^
+  --tf reject-ways landuse=* ^
+  --tf reject-ways leisure=* ^
+  --tf reject-ways natural=* ^
+  --tf reject-ways office=* ^
+  --tf reject-ways place=* ^
+  --tf reject-ways power=* ^
+  --tf reject-ways shop=* ^
+  --tf reject-ways sport=*  ^
+  --tf reject-ways water=* ^
+  --tf reject-ways waterway=* ^
+  --tf reject-ways amenity=animal_boarding,bank,bench,bicycle_parking ^
+  --tf reject-ways amenity=bleacher,bleachers,boat_storage,cafe,car_rental ^
+  --tf reject-ways amenity=car_wash,cinema,clinic,clock,college,commercial ^
+  --tf reject-ways amenity=community_centre,courthouse,crematorium,doctors ^
+  --tf reject-ways amenity=fast_food,fountain,fire_station,food_court,fuel, ^
+  --tf reject-ways amenity=grave_yard,hospital,kindergarten,library,loading_dock ^
+  --tf reject-ways amenity=marketplace,mpp_office,old_parking,outdoor_seating ^
+  --tf reject-ways amenity=parcel_locker,parking,parking_entrance,parking_space ^
+  --tf reject-ways amenity=pharmacy,place_of_worship,playground,police,post_office ^
+  --tf reject-ways amenity=prison,public_building,razed,restaurant,sanitary_dump_station ^
+  --tf reject-ways amenity=school,shelter,skylight,social_facility,splash_pad ^
+  --tf reject-ways amenity=storage,storage_rental,studio,taxi,theatre,Tobogganing ^
+  --tf reject-ways amenity=toilets,university,vent,waste_disposal ^
+  --tf reject-ways amenity=waste_transfer_station,yacht_club ^
+  --used-node --wb 2_toronto_clipped_filtered_1.osm.pbf
+```
 
 
 ## Modifying OSM Networks
