@@ -1,4 +1,3 @@
-# Menu
 - [Introduction](github.com/bryce-sharman/accessto/wiki/introduction)
 - Instalation(github.com/bryce-sharman/accessto/wiki/installation_base)
   - [*OpenTripPlanner*](github.com/bryce-sharman/accessto/wiki/installation_otp)
