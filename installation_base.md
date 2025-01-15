@@ -1,17 +1,23 @@
 # Installation
 
-This installation guide is designed primarily for City of Toronto employees to 
-install this library and its dependencies on (Windows) City infrastructure. 
-This may vary slightly for other users.
+This page documents how to install Python and the *accessto* package. Additional installation steps may be required afterwards depending on if travel time matrix computation tools are also required. The subsequent installation steps will be documented on other pages in this wiki.
+
+> [!NOTE]
+> This installation guide is designed primarily for City of Toronto employees to install this library and its dependencies on (Windows) City Infrastructure. This may vary slightly for other users.
+
+It is recommended to using *conda* to install the python distribution and packages as it is easier to install the required dependencies than using the Python's *pip* installer. [*conda*](#anaconda) is an open-source package and environment management system that can install, run, and update packages and their dependencies. 
+
+> [!WARNING]
+> City of Toronto must use *miniconda* instead of the more complete-featured *conda* for City projects, and install packages from the `conda-forge` channel. These are the procedures described in this documentation.
+
+## 1. Download Miniconda package and environment management system. 
+
+The latest version of miniconda can be found at the [Miniconda respository](https://repo.anaconda.com/miniconda/) website. The latest download for Windows is `Miniconda3-latest-Windows-x86_64.exe`.
 
 
-## 1. Download miniconda package and environment management system. 
 
-People working for the City of Toronto must use Miniconda instead of the more 
-complete-featured Anaconda.
 
-The latest version of miniconda can be found here.
-https://docs.conda.io/projects/miniconda/en/latest/index.html
+
 
 Install for a single-user (just me option), as to install for all users requires 
 admin priviledges. At the time of writing, the default installation folder 
@@ -187,7 +193,7 @@ https://elevation-tiles-prod.s3.us-east-1.amazonaws.com/skadi/N44/N44W078.hgt.gz
 
 ### Run *r5py*
 
-**_NOTE:_** It may be necessary to specify the home location of Java. 
+ It may be necessary to specify the home location of Java. 
 To find this path type `%APPDATA%` in the URL of an explorer window, navigate to 
 `\AppData\Local\miniconda3\envs\r5py\Library\lib\jvm`. Copy this folder path, 
 and add to the following code prior to running `accessto`:
@@ -195,7 +201,7 @@ and add to the following code prior to running `accessto`:
 ```console
 (r5py) [local directory]> import os
 (r5py) [local directory]> os.evniron["JAVA_HOME"] = r"[path from above]"
-
+```
 Several example scripts are included in the `example_notebooks` folder of this 
 library package to help you get started.
 
@@ -207,5 +213,7 @@ for this project for more detailed documentation and usage guides.
 
 ### Run Valhalla
 
+## References
 
+<a id=anaconda></a> Anaconda,  https://www.anaconda.com/.
 
