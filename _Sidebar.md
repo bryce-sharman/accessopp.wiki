@@ -1,5 +1,5 @@
 #Menu
-* [Installation](github.com/bryce-sharman/accessto/wiki/installation_base)
+* [Installation](installation_base)
   * [*OpenTripPlanner*](github.com/bryce-sharman/accessto/wiki/installation_otp)
   * [*r5py*](github.com/bryce-sharman/accessto/wiki/installation_r5py)
   * [*Valhalla*](github.com/bryce-sharman/accessto/wiki/installation_valhalla)
