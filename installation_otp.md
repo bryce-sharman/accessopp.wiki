@@ -15,7 +15,7 @@ At the time of writing, City of Toronto computers had an older version of Java i
 
 JDK version 17.0.9.8 was installed during development, to the location `"C:\Program Files\Microsoft\jdk-17.0.9.8-hotspot`. It is likely that other, newer, JDK versions can also be used but they have not been tested as of the time of writing this wiki.
 
-## 5. Download the OpenTripPlanner 2 JAR file
+## Download the OpenTripPlanner 2 JAR file
 
 *OpenTripPlanner* is distributed as a single stand-alone runnable JAR file. OTP v2.4.0 can be downloaded from the [OpenTripPlanner GitHub Repository](https://github.com/opentripplanner/OpenTripPlanner/releases/tag/v2.4.0). Download the *(shaded jar* file, *e.g. otp-2.4.0-shaded.jar*.
 
