@@ -1,4 +1,6 @@
-#Menu
+# Menu
+
+* [Home](Home)
 * [Installation](installation_base)
   * [*OpenTripPlanner*](installation_otp)
   * [*r5py*](installation_r5py)
