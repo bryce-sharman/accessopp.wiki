@@ -5,7 +5,7 @@ This page documents how to install Python and the *accessto* package. Additional
 > [!NOTE]
 > This installation guide is designed primarily for City of Toronto employees to install this library and its dependencies on (Windows) City Infrastructure. This may vary slightly for other users.
 
-It is recommended to using *conda* to install the python distribution and packages as it is easier to install the required dependencies than using the Python's *pip* installer. [*conda*](#anaconda) is an open-source package and environment management system that can install, run, and update packages and their dependencies. 
+It is recommended to using *conda* to install the python distribution and packages as it is easier to install the required dependencies than using the Python's *pip* installer. [conda](#anaconda) is an open-source package and environment management system that can install, run, and update packages and their dependencies. 
 
 > [!WARNING]
 > City of Toronto must use *miniconda* instead of the more complete-featured *conda* for City projects, and install packages from the `conda-forge` channel. These are the procedures described in this documentation.
@@ -14,74 +14,47 @@ It is recommended to using *conda* to install the python distribution and packag
 
 The latest version of miniconda can be found at the [Miniconda respository](https://repo.anaconda.com/miniconda/) website. The latest download for Windows is `Miniconda3-latest-Windows-x86_64.exe`.
 
-
-
-
-
-
-Install for a single-user (just me option), as to install for all users requires 
-admin priviledges. At the time of writing, the default installation folder 
-is `C:\Users\[user name]\AppData\Local\miniconda3`. You can use the default 
-advanced installation options
+Install for a single-user (just me option), as to install for all users requires administrative privileges. At the time of writing, the default installation folder for a single-user installation is `C:\Users\[user name]\AppData\Local\miniconda3`. You can use the default advanced installation options.
 
 ## 2. Download *accesto*
 
-### Download `git` version control system -- optional
-It is recommended, but likely not necessary to download the 'git` executable.
-This will simplify receiving updates to this package.
+One way to access and maintain the files in this repository is through *git*. This will simplify receiving updates to this package for those familiar with this software. If using *git*, first download and install a suitable git executable from [git downloads](https://git-scm.com/downloads). git currently does not require admin privileges. 
 
-Download and install a suitable git executable from 
-[git downloads](https://git-scm.com/downloads). git currently does not 
-require admin privileges. 
-
-If using git on Windows on City of Toronto machines, we've found 
-that we had to enter the following command in git before cloning the repository 
+On City of Toronto machines, we've found that we had to inform git about the local certificates due to security software. Open the program *Git Bash* from the Windows Start Menu and enter the following command before cloning the repository 
 Thanks [StackOverflow](https://stackoverflow.com/questions/23885449/unable-to-resolve-unable-to-get-local-issuer-certificate-using-git-on-windows) 
 for the tip.
-
 ```console
 git config --global http.sslbackend schannel
 ```
+Now you can download the code from this release and store in a convenient location. First go to the folder that you would like to hold this directory.
 
-Then download the code from this release and store in a convenient location.  
-First go to the folder that you would like to hold this directory.
-
-If using git, right-click the folder, select 'Git BASH Here'. Run the following
-in Git Bash:
+If using *git*, right-click the folder, select *Git BASH Here', and run the following command:
 ```console
 $ git clone https://github.com/bryce-sharman/accessto.git
 ```
 
-If not using git, then you'll need to download and unzip the git file,
-which you can download from this GitHub repository by clicking the green 
-`<> Code` button at the top of the root page of this repository on GitHub, 
-and selecting the `Download ZIP` option.
+If not using *git*, then you'll need to download and unzip the git file -- which you can download from this GitHub repository by clicking the green 
+`<> Code` button at the top of the root page of this repository on GitHub -- and selecting the `Download ZIP` option. You will need to do this every time you want to incorporate any updates to the package.
 
 ## 3. Install *accessto*
 
-Installing the package *accessto* is a two-step process. The first step
-is to create a conda environment that contains all dependies, the second
-is to install *accessto* itself.
+Installing the package *accessto* is a two-step process. The first step is to create a *conda* environment that contains all dependencies, the second
+is to install *accessto* into this environment.
 
-**3.1: Create a conda environment with required dependencies.**
+### 3.1: Create a *conda* environment with required dependencies.
 
-First run miniconda. From the Windows Start Menu, open 
-*Anaconda Prompt (Miniconda3)*. Then change to the root directory of the 
-downloaded *accessto* package.
+First run Miniconda. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)*. Then change to the root directory of the downloaded *accessto* package.
 
-*accessto* contains a conda *environment.yml* file that defines all
-required dependencies. The environment name, *accessto* is defined in the 
-environment.yml file. To create a conda environment with the required 
+The *accessto* repository contains a conda *environment.yml* file that defines the *conda environment*, including the environment name, python version and all required dependencies and from where to download required packages (*conda-forge*). To create a conda environment with the required 
 dependencies, simply run the following command.
 
 ```console
 > conda env create -f environment.yml
 ```
 
-**3.2 Install *accessto*
-First, activate the new conda environment. You will need to do this step
-whenever using the package.
+###3.2 Install *accessto*
 
+First, activate the new conda environment. You will need to do this step whenever using the package.
 ```console
 (base) conda activate accessto
 (accessto) cd [path to root folder of this library] 
@@ -216,4 +189,4 @@ for this project for more detailed documentation and usage guides.
 ## References
 
 <a id=anaconda></a> Anaconda,  https://www.anaconda.com/.
-
+<a id=stackoverflow_1></a>stackoverflow:  https://stackoverflow.com/questions/23885449/unable-to-resolve-unable-to-get-local-issuer-certificate-using-git-on-windows
