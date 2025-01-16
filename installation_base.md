@@ -33,8 +33,7 @@ If using *git*, right-click the folder, select *Git BASH Here', and run the foll
 $ git clone https://github.com/bryce-sharman/accessto.git
 ```
 
-If not using *git*, then you'll need to download and unzip the git file -- which you can download from this GitHub repository by clicking the green 
-`<> Code` button at the top of the root page of this repository on GitHub -- and selecting the `Download ZIP` option. You will need to do this every time you want to incorporate any updates to the package.
+If not using *git*, then you can download from this GitHub repository by clicking the green `<> Code` button at the top of the root page of this repository on GitHub and selecting the `Download ZIP` option. You will then need to manually unzip this file in your location of choice. You will need to do this every time you want to incorporate any updates to the package.
 
 ## 3. Install *accessto*
 
@@ -52,141 +51,21 @@ dependencies, simply run the following command.
 > conda env create -f environment.yml
 ```
 
-###3.2 Install *accessto*
+###3.2 Install *accessto* into *conda* environment.
 
 First, activate the new conda environment. You will need to do this step whenever using the package.
 ```console
 (base) conda activate accessto
-(accessto) cd [path to root folder of this library] 
 ```
 
-Then the following command to install this package.
+Then the change directory to the root folder in this library and install *accessto* using *pip*. Note that all dependencies have already been defined in the *conda* environment, hence the *pip* install should not install any dependencies, as is defined by the `--no-build-isolation` `--no-deps install` argument into *pip*. The `-e` argument tells *pip* to install from a local directory, which is `.` (the current directory).
 ```console
+(accessto) cd [path to root folder of this library] 
 (accessto) [local directory]> pip install --no-build-isolation --no-deps install -e .
 ```
 
-> **_NOTE:_** Note that the root folder of the library contains the 
-*pyproject.toml* file. The `--no-build-isolation` `--no-deps` are required so 
-that the pip install doesn't try to modify the dependencies. 
-
-
-To update this package, replace the previous command with the following:
+When updating this package, replace the previous install command by adding the --upgrade` option, as follows:
 ```console
 (accessto) [local directory]> pip install --no-build-isolation --no-deps --upgrade -e .
 ```
 
-## 4. Install Java
-
-Java is required by *OpenTripPlanner*, *r5py* and *osmium*, which can be 
-used to read, write and modify OpenStreetMap files.  If the system Java is too 
-old then you will to install a new JDK.
-
-OpenTripPlanner version 2.5, requires JDK 17. The following JDK was used during 
-development and testing of this library. At the time of developing this 
-package
-https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17
-
-
-> **_NOTE:_** JDK installation requires admin priviledges.
-
-
-## 5. Download OpenTripPlanner JAR file (only if using OpenTripPlanner)
-
-*OpenTripPlanner* is distributed as a single stand-alone runnable JAR file. 
-OTP v2.4.0 can be downloaded from their GitHub repository.
-https://github.com/opentripplanner/OpenTripPlanner/releases
-
-Download the 'shaded jar' file, *e.g.* **otp-2.4.0-shaded.jar**.
-
-**_NOTE:_** OTP v2.5.0 is now available, however this version requires Java 21. 
-Testing for `accessto` has only been completed using OTP v2.4.0. 
-
-
-## 6. Download *r5* JAR file and setup the `r5py`` config file (only if using r5py)
-
-On City of Toronto computers, we've found that it's best to run using a local 
-copy of the r5 .jar file. 
-
-Download the `r5` JAR file, which is the package that performs the travel time 
-computations. This is available on *r5's* GitHub page: 
-https://github.com/conveyal/r5/releases.
-As of the time of writing, the latest version is version 7.2, *r5-v7.2-all.jar*.  
-Download this and store in a local directory.
-
-You will then need to setup the r5py config file, which among other things will 
-point r5py to this file. On a windows machine *r5py* looks for this file in 
-the `%APPDATA% \Roaming` directory. You can find this by typing 
-`%APPDATA%` in the URL of an explorer window. Create a text file called 
-`r5py.yml` in this directiory. The snippet below shows  the contents of this 
-file on the testing computer.
-
-```yaml
---max-memory=8G
---r5-classpath=C:\MyPrograms\r5\r5-v7.2-r5py-all.jar
---verbose=True
-```
-
-More information on r5py config files can be found on their documentation:
-https://r5py.readthedocs.io/en/stable/user-guide/user-manual/configuration.html#configuration-via-config-files
-
-## 7. Install Docker Desktop (only if using Valhalla)
-Docker Desktop is available [here](https://www.docker.com/products/docker-desktop/)
-
-> **_NOTE:_**  Docker Desktop installation requires admin privileges.
-
-
-
-
-### 8. Download elevation data (only if using Valhalla)
-
-Complete me!
-
-Here's the link to a file, but add description
-https://elevation-tiles-prod.s3.us-east-1.amazonaws.com/skadi/N44/N44W078.hgt.gz
-
-## Running *accessto*
-
-### Open in Jupyter Lab
-
-1. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)
-2. Activate the `r5py` library by typing the following in the Miniconda prompt window
-    ```console 
-    (base) [local directory]> conda activate accessto
-    ```
-3. Open a Jupyter Lab file, then open Jupyter lab
-    - first change directory to where your notebooks are stored
-        ```console 
-        (accessto) [local directory]> cd [notebook location] 
-        (accessto) [notebook location]> jupyter lab
-        ```
-
-### Run OpenTripPlanner
-
-
-
-### Run *r5py*
-
- It may be necessary to specify the home location of Java. 
-To find this path type `%APPDATA%` in the URL of an explorer window, navigate to 
-`\AppData\Local\miniconda3\envs\r5py\Library\lib\jvm`. Copy this folder path, 
-and add to the following code prior to running `accessto`:
-
-```console
-(r5py) [local directory]> import os
-(r5py) [local directory]> os.evniron["JAVA_HOME"] = r"[path from above]"
-```
-Several example scripts are included in the `example_notebooks` folder of this 
-library package to help you get started.
-
-Please also see the [**wiki**](https://github.com/bryce-sharman/accessto/wiki) 
-for this project for more detailed documentation and usage guides.
-
-
-
-
-### Run Valhalla
-
-## References
-
-<a id=anaconda></a> Anaconda,  https://www.anaconda.com/.
-<a id=stackoverflow_1></a>stackoverflow:  https://stackoverflow.com/questions/23885449/unable-to-resolve-unable-to-get-local-issuer-certificate-using-git-on-windows
