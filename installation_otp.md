@@ -1,5 +1,7 @@
 # Getting ready to run OpenTripPlanner2 (OTP2)
 
+This installation step is only required if a user is looking to compute travel time matrices using *r5py*.
+
 ## OTPv2 version
 
 *accessto* was designed using the OpenTripPlanner2 *RestAPI*, which was the primary API up to OTP v2.4. Hence *accessto* currently requires OTPv2.4. This may be updated at a later point if there is a need from users to use an updated version of OTP2.
