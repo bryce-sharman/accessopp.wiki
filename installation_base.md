@@ -48,6 +48,7 @@ The *accessopp* repository contains a conda *environment.yml* file that defines 
 dependencies, simply run the following command.
 
 ```console
+(base)[local directory]> cd [path to root folder of this library] 
 > conda env create -f environment.yml
 ```
 
@@ -60,7 +61,6 @@ First, activate the new conda environment. You will need to do this step wheneve
 
 Then the change directory to the root folder in this library and install *accessopp* using *pip*. Note that all dependencies have already been defined in the *conda* environment, hence the *pip* install should not install any dependencies, as is defined by the `--no-build-isolation` `--no-deps install` argument into *pip*. The `-e` argument tells *pip* to install from a local directory, which is `.` (the current directory).
 ```console
-(accessopp) cd [path to root folder of this library] 
 (accessopp) [local directory]> pip install --no-build-isolation --no-deps install -e .
 ```
 
