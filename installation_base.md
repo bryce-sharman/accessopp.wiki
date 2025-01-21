@@ -47,6 +47,9 @@ First run Miniconda. From the Windows Start Menu, open *Anaconda Prompt (Minicon
 The *accessopp* repository contains a conda *environment.yml* file that defines the *conda environment*, including the environment name, python version and all required dependencies and from where to download required packages (*conda-forge*). To create a conda environment with the required 
 dependencies, simply run the following command.
 
+> [!Note]
+> City of Toronto users note that you must perform this step while not connected to the City's VPN software.
+
 ```console
 (base) [local directory]> cd [path to root folder of this library] 
 (base) [local directory]> conda env create -f environment.yml
