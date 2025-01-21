@@ -1,6 +1,6 @@
 # Installation
 
-This page documents how to install Python and the *accessto* package. Additional installation steps may be required afterwards depending on if travel time matrix computation tools are also required. The subsequent installation steps will be documented on other pages in this wiki.
+This page documents how to install Python and the *accessopp* package. Additional installation steps may be required afterwards depending on if travel time matrix computation tools are also required. The subsequent installation steps will be documented on other pages in this wiki.
 
 > [!NOTE]
 > This installation guide is designed primarily for City of Toronto employees to install this library and its dependencies on (Windows) City Infrastructure. This may vary slightly for other users.
@@ -30,42 +30,42 @@ Now you can download the code from this release and store in a convenient locati
 
 If using *git*, right-click the folder, select *Git BASH Here', and run the following command:
 ```console
-$ git clone https://github.com/bryce-sharman/accessto.git
+$ git clone https://github.com/bryce-sharman/accessopp.git
 ```
 
 If not using *git*, then you can download from this GitHub repository by clicking the green `<> Code` button at the top of the root page of this repository on GitHub and selecting the `Download ZIP` option. You will then need to manually unzip this file in your location of choice. You will need to do this every time you want to incorporate any updates to the package.
 
-## 3. Install *accessto*
+## 3. Install *accessopp*
 
-Installing the package *accessto* is a two-step process. The first step is to create a *conda* environment that contains all dependencies, the second
-is to install *accessto* into this environment.
+Installing the package *accessopp* is a two-step process. The first step is to create a *conda* environment that contains all dependencies, the second
+is to install *accessopp* into this environment.
 
 ### 3.1: Create a *conda* environment with required dependencies.
 
-First run Miniconda. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)*. Then change to the root directory of the downloaded *accessto* package.
+First run Miniconda. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)*. Then change to the root directory of the downloaded *accessopp* package.
 
-The *accessto* repository contains a conda *environment.yml* file that defines the *conda environment*, including the environment name, python version and all required dependencies and from where to download required packages (*conda-forge*). To create a conda environment with the required 
+The *accessopp* repository contains a conda *environment.yml* file that defines the *conda environment*, including the environment name, python version and all required dependencies and from where to download required packages (*conda-forge*). To create a conda environment with the required 
 dependencies, simply run the following command.
 
 ```console
 > conda env create -f environment.yml
 ```
 
-###3.2 Install *accessto* into *conda* environment.
+###3.2 Install *accessopp* into *conda* environment.
 
 First, activate the new conda environment. You will need to do this step whenever using the package.
 ```console
-(base) conda activate accessto
+(base) conda activate accessopp
 ```
 
-Then the change directory to the root folder in this library and install *accessto* using *pip*. Note that all dependencies have already been defined in the *conda* environment, hence the *pip* install should not install any dependencies, as is defined by the `--no-build-isolation` `--no-deps install` argument into *pip*. The `-e` argument tells *pip* to install from a local directory, which is `.` (the current directory).
+Then the change directory to the root folder in this library and install *accessopp* using *pip*. Note that all dependencies have already been defined in the *conda* environment, hence the *pip* install should not install any dependencies, as is defined by the `--no-build-isolation` `--no-deps install` argument into *pip*. The `-e` argument tells *pip* to install from a local directory, which is `.` (the current directory).
 ```console
-(accessto) cd [path to root folder of this library] 
-(accessto) [local directory]> pip install --no-build-isolation --no-deps install -e .
+(accessopp) cd [path to root folder of this library] 
+(accessopp) [local directory]> pip install --no-build-isolation --no-deps install -e .
 ```
 
 When updating this package, replace the previous install command by adding the --upgrade` option, as follows:
 ```console
-(accessto) [local directory]> pip install --no-build-isolation --no-deps --upgrade -e .
+(accessopp) [local directory]> pip install --no-build-isolation --no-deps --upgrade -e .
 ```
 
