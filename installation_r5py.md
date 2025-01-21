@@ -11,7 +11,7 @@ This installation step is only required if a user is looking to compute travel t
 
 ## Installing and setup of *r5py* and *R5*
 
-The installation of the Python *r5py* front end is already included when installing *accessto*. The final step is to prepare *R5* so that it can be called from the *r5py* Python package. 
+The installation of the Python *r5py* front end is already included when installing *accessopp*. The final step is to prepare *R5* so that it can be called from the *r5py* Python package. 
 
 ### Installing JAVA
 
