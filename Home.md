@@ -1,11 +1,11 @@
-# accessto: Access to opportunities calculator
+# accessopp: Access to opportunities calculator
 
 *Access to Opportunities* is a measure of people's ability to reach desired services and activities, which together are called *opportunities*. Given that accessing opportunities is the goal of most travel, this should be a primary focus of transport planning and urban design. [(Litman)](#Litman 2) 
 
 > [!NOTE]
 > *Access to Opportunities* is also called *Accessibility* by many people. The term access to opportunities is used here to avoid confusion with providing physical access to infrastructure and places, which is a more common usage of the term Accessibility. 
 
-*accessto* is a library that provides a set of tools to assist in calculating to opportunities by different travel modes, in particular walking, cycling and by public transit. This library is designed to support analyses being conducted by City of Toronto staff, and hence most of the instructions are designed for City of Toronto users, and all examples and instructions are from Toronto. Others are also welcome to use this repository.
+*accessopp* is a library that provides a set of tools to assist in calculating to opportunities by different travel modes, in particular walking, cycling and by public transit. This library is designed to support analyses being conducted by City of Toronto staff, and hence most of the instructions are designed for City of Toronto users, and all examples and instructions are from Toronto. Others are also welcome to use this repository.
 
 There are two main components to calculating access to opportunities:
 1. Calculating a travel time matrix between origins and the desired services or activities. 
