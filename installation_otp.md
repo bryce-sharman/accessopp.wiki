@@ -4,13 +4,13 @@ This installation step is only required if a user is looking to compute travel t
 
 ## OTPv2 version
 
-*accessto* was designed using the OpenTripPlanner2 *RestAPI*, which was the primary API up to OTP v2.4. Hence *accessto* currently requires OTPv2.4. This may be updated at a later point if there is a need from users to use an updated version of OTP2.
+*accessopp* was designed using the OpenTripPlanner2 *RestAPI*, which was the primary API up to OTP v2.4. Hence *accessopp* currently requires OTPv2.4. This may be updated at a later point if there is a need from users to use an updated version of OTP2.
  
 ## Install Java
 
-OTP2 is a Java program, and is provided by the OpenTripPlanner project as a Java ARchive (JAR) file. The recommended version of Java for OpenTripPlanner 2.4, which in the version used in development of *accessto* requires that the system has a JavaDevelopmentKit (JDK) version 17, or higher, while OpenTripPlanner 2.5 requires JDK version 21. 
+OTP2 is a Java program, and is provided by the OpenTripPlanner project as a Java ARchive (JAR) file. The recommended version of Java for OpenTripPlanner 2.4, which in the version used in development of *accessopp* requires that the system has a JavaDevelopmentKit (JDK) version 17, or higher, while OpenTripPlanner 2.5 requires JDK version 21. 
 
-At the time of writing, City of Toronto computers had an older version of Java installed, hence a new JDK must be installed prior to running OTP2. *accessto* was developed using OTPv2.4, hence these instructions show installation of JDK v17. If a newer JDK is required, the first step is to download the desired version. *accessto* was developed using the [Microsoft OpenJDK 17](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17). After downloading, install the JDK onto the computer. 
+At the time of writing, City of Toronto computers had an older version of Java installed, hence a new JDK must be installed prior to running OTP2. *accessopp* was developed using OTPv2.4, hence these instructions show installation of JDK v17. If a newer JDK is required, the first step is to download the desired version. *accessopp* was developed using the [Microsoft OpenJDK 17](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17). After downloading, install the JDK onto the computer. 
 
 > [!INFO]
 > JDK installation requires admin priviledges. City of Toronto users will need IT support for this. Note that you can install multiply JDK versions on a computer and the installation need not overwrite the default Java installation. 
