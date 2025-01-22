@@ -82,9 +82,7 @@ time_increment = timedelta(minutes=1)
 > Note that this start time must be within the range of all provided GTFS schedules.
 
 
-## Running *accessopp*
-
-### Opening Jupyter Lab
+## Opening Jupyter Lab
 
 1. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)
 2. Activate the `r5py` library by typing the following in the Miniconda prompt window
@@ -97,7 +95,22 @@ time_increment = timedelta(minutes=1)
       (accessopp) [notebook location]> jupyter lab
       ```
 
-You will now be able to create your own Notebook and calculate your own travel times. Please see the wiki page for the travel time matrix calculator that you plan to use for examples on how to calculate travel times using different the different open-source calculators.
+## Computing travel times
+
+The call to compute travel times is the same for all the travel time routing algorithms. Currently the following three travel time matrix calls are supported:
+1. `compute_walk_traveltime_matrix`
+2. `compute_bike_traveltime_matrix` 
+3. `compute_transit_traveltime_matrix`
+
+
+## Computer travel times using *accessopp*
+
+
+You will now be able to create your own Notebook and calculate your own travel times. 
+
+
+
+Please see the wiki page for the travel time matrix calculator that you plan to use for examples on how to calculate travel times using different the different open-source calculators.
  
 ## Output travel time matrix format
 *accessopp* modifies the output from each open-source travel time matrix calculator to its own version, primarily to have a consistent interface regardless of what route calculator is used. This matrix file format is simply a *.csv* file with three columns: `origin_id`, 'destination_id`, `cost`.
