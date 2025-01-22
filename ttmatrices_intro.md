@@ -16,11 +16,10 @@ In general, the focus of OpenTripPlanner2 is on providing detailed trip details 
 One of the primary benefits of using OTP2 is that it provides route visualization, which we have found to be absolutely essential in network and parameter debugging. Once we are reasonably confident in the network from OTP2 tests, we would then often use *r5py* to calculate the travel demand matrices if we are doing a city-wide analysis.
 
 ### r5py:
+[complete me]
 
-
-
-
-
+### Valhalla:
+[complete me]
 
 
 ## Data requirements
@@ -29,18 +28,61 @@ In general, computing a travel time requires the following information:
 1. Vectors of *origin* and *destination* points
 2. Network
 3. Transit schedules (for public transit routing)
-4. Matrix definitions such as departure times and maximum distance. 
+4. Trip definitions such as departure times and maximum distance. 
 
-This sec
+This section outlines how to define these intputs.
 
+### Vectors of origin and destination points
 
-### Origin and destination points
+Origins and destinations are expected in the form of a `geopandas.GeoSeries`, where the index is the point index. Due to the design of the underlying routing libraries, the index is expected to be an integer value.
 
-Origins and destinations are expected in the form of a `geopandas.GeoSeries`, where 
+Here is an example code snippet to create a GeoSeries with three points:
+```python
+origins = gpd.GeoSeries(
+    index=[11, 12, 13],
+    data=[
+        Point(-79.52809, 43.61918), 
+        Point(-79.52353, 43.62561), 
+        Point(-79.51702, 43.62160)
+    ],
+    crs="EPSG:4326"
+)
+```
+
+### Networks
+
+All of the route calculatators use [OpenStreetMap](https://www.openstreetmap.org/) as the underlying network on which all routing occurs. See the [OSM networks](osm_networks) page in this wiki for more details on accessing, trimming and cleaning OSM files.
+
+### Transit Schedules
+
+GTFS format transit schedules are made publicly available by most transit providers. See the [GTFS Schedules](gtfs_schedules) page in this wiki for more information on where you can find these pages.
+
+### Defining trip parameters
+The required trip information depends on the trip mode. 
+
+Active modes require three inputs:
+- *origins*: origins from which to calculate travel time matrix
+- *destinations*: destination to which to calculate travel time matrix. If this is not defined then origins matrix is also used for the destinations.
+- *speed_walking*: walking speed in km/hr.
+
+When computing transit travel time matrices, an average travel time is computed across a time window. 
+The following additional information is required:
+- *departure*: start of the trip departure time window, defined using Python's datetime.datetime(). 
+- *departure_time_window*: Length of the departure time window used when calculating an average travel time. Defined using date.time.timedelta(). Default is one hour.
+- *time_increment*: time between successive travel time calculations. Defined using date.time.timedelta(). Default is one minute.
+
+The following code highlights how these can be set:
+```python
+from datetime import datetime, timedelta
+start_time = datetime(2024, 1, 25, 8, 0, 0)
+departure_time_window = timedelta(hours=1)
+time_increment = timedelta(minutes=1)
+```
+> [!NOTE]
+> Note that this start time must be within the range of all provided GTFS schedules.
 
 
 ## Running *accessopp*
-
 
 ### Opening Jupyter Lab
 
@@ -58,20 +100,20 @@ Origins and destinations are expected in the form of a `geopandas.GeoSeries`, wh
 You will now be able to create your own Notebook and calculate your own travel times. Please see the wiki page for the travel time matrix calculator that you plan to use for examples on how to calculate travel times using different the different open-source calculators.
  
 ## Output travel time matrix format
-*accessopp* modifies the output from each open-source travel time matrix calculator to its own version, primarily to have a consistent interface regardless of what route calculator is used. This matrix file format is simply a *.csv* file with three columns: `from_id`, 'to_id`, 'travel_time`.
+*accessopp* modifies the output from each open-source travel time matrix calculator to its own version, primarily to have a consistent interface regardless of what route calculator is used. This matrix file format is simply a *.csv* file with three columns: `origin_id`, 'destination_id`, `cost`.
 
 Here is an example of a simple travel time matrix from three origin (from) points [1, 2, 3] to three destination (to) points [100, 101, 102].
-| from_id | to_id  | travel_time |
-| ------- | ------ | ----------- |
-|   1     |   100  |      11     |
-|   1     |   101  |      12     |
-|   1     |   102  |      13     |
-|   2     |   100  |      21     |
-|   2     |   101  |      22     |
-|   2     |   102  |      23     |
-|   3     |   100  |      31     |
-|   3     |   101  |      32     |
-|   3     |   102  |      33     |
+| origin_id | destination_id | cost |
+| --------- | -------------- | ---- |
+|     1     |        100     |  11  |
+|     1     |        101     |  12  |
+|     1     |        102     |  13  |
+|     2     |        100     |  21  |
+|     2     |        101     |  22  |
+|     2     |        102     |  23  |
+|     3     |        100     |  31  |
+|     3     |        101     |  32  |
+|     3     |        102     |  33  |
 
 
 ## References
