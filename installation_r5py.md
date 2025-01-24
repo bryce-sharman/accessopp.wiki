@@ -17,6 +17,10 @@ The installation of the Python *r5py* front end is already included when install
 
 Like OpenTripPlanner, [R5] is a Java program, and requires a sufficiently up to date Java Runtime Environment (JRE). Please see [OTP installation](installation_otp) of this wiki for more information on installing Java.
 
+Another option is to install JAVA JDK using Python's `pip` installer. This approach, which is what was used in development, installs the JDK into the conda environment. 
+
+``` pip install install-jdk=17 ```
+
 ### Download *r5* JAR file 
 
 While *r5py* is designed to fetch an *r5* JAR file, we have found that this did not work on City of Toronto computers. Hence we have found the need to download the file as a separate step, save it locally and pass this location into *r5py* through its config file.
