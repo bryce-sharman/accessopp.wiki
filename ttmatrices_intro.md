@@ -8,18 +8,22 @@ The first -- and usually the hardest step -- in calculating access to opportunit
 
 "OpenTripPlanner (OTP) is an open source multi-modal trip planner, focusing on travel by scheduled public transportation in combination with bicycling, walking, and mobility services including bike share and ride hailing." [1](#1) 
 
-> [!NOTE]
-> OTP2 is designed to be run on a server, with the client machine making requests to the server to compute the trips. *accessopp* aims to take care of this by setting up a server on the user's machine (LocalHost) and take care of network building and trip requests. 
+OTP2 is designed to be run on a server, with the client machine making requests to the server to compute the trips. *accessopp* aims to take care of this by setting up a server on the user's machine (LocalHost) and take care of network building and trip requests. 
 
 In general, the focus of OpenTripPlanner2 is on providing detailed trip details for a single trip as its primary intent is to assist users with public transit routing. Trip requests are submitted separately to the server and calculated one-by-one. This approach requires much more computational effort and overhead than *r5py*, discussed below. Hence the OTP is best used for a small number of trips and/or for small study areas.
 
 One of the primary benefits of using OTP2 is that it provides route visualization, which we have found to be absolutely essential in network and parameter debugging. Once we are reasonably confident in the network from OTP2 tests, we would then often use *r5py* to calculate the travel demand matrices if we are doing a city-wide analysis.
 
 ### r5py:
-[complete me]
+$R^5py$ is a Python library that provides a simple and friendly interface to $R^5$ -- Rapid Realistic Routing on Real-world and Reimagined networks -- routing engine developed by [Conveyal](https://github.com/conveyal/r5).
+
+$R^5$, and hence $R^5py$, are optimized to find travel time matrices over large areas, and don't require computing individual travel times. Hence this algorithm runs much faster than the other travel time computers and hence is the recommended routing engine for larger study areas.
+
+> [!NOTE]
+> It appears that *r5py* calculates the trip duration as the trip end time - the trip start time. This is different that what is used in the OTP2 and Valhalla travel time computers, where the trip duration is calculated as the trip end time - *desired* trip start time. The difference is that *r5py* will start a trip only when need to arrive on-time at the first transit stop and excludes a waiting penalty. Hence transit travel times are not comparable between the different travel time matrix calculators.
 
 ### Valhalla:
-[complete me]
+Valhalla is an open-source routing engine and accompanying libraries for use with OpenStreetMap data. It is being testing primarily to produce walk and bike travel times as it has features, such as elevation changes, that are not available in the other routing software. It can also be used to calculate transit travel times.
 
 
 ## Data requirements
