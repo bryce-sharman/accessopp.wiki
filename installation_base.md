@@ -44,6 +44,8 @@ is to install *accessopp* into this environment.
 
 First run Miniconda. From the Windows Start Menu, open *Anaconda Prompt (Miniconda3)*. Then change to the root directory of the downloaded *accessopp* package.
 
+
+<!--
 The *accessopp* repository contains a conda *environment.yml* file that defines the *conda environment*, including the environment name, python version and all required dependencies and from where to download required packages (*conda-forge*). To create a conda environment with the required 
 dependencies, simply run the following command.
 
@@ -51,12 +53,25 @@ dependencies, simply run the following command.
 (base) [local directory]> cd [path to root folder of this library] 
 (base) [local directory]> conda env create -f environment.yml
 ```
+-->
 
-###3.2 Install *accessopp* into *conda* environment.
+In order to use full pyogrio and fiona functions (for example as required to read shapefiles in geopandas), it appears to be necessary to install `pyogrio` and `fiona` packages before installing their dependencies. The following conda commands were found to be produce a suitable enviroment for `accessopp`, and also `pyogrio` capabilities.
+
+```console
+conda create --name accessopp python=3.11
+conda activate accessopp
+conda install -c conda-forge pyogrio fiona
+conda install -c conda-forge jpype1=1.5.0
+conda install -c conda-forge jupyterlab matplotlib openpyxl pytest r5py=0.1.1 yaml
+```
+
+
+### 3.2 Install *accessopp* into *conda* environment.
 
 First, activate the new conda environment. You will need to do this step whenever using the package.
 ```console
 (base) [local directory]> conda activate accessopp
+(accessopp) [local directory]> cd [path to root folder of this library] 
 ```
 
 Then the change directory to the root folder in this library and install *accessopp* using *pip*. Note that all dependencies have already been defined in the *conda* environment, hence the *pip* install should not install any dependencies, as is defined by the `--no-build-isolation` `--no-deps install` argument into *pip*. The `-e` argument tells *pip* to install from a local directory, which is `.` (the current directory).
